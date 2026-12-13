@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三勤互营GEO · 营销推广方案</title>
+<style>
+/* ============ 设计令牌 · 数据年报风 ============ */
+:root{
+  --paper:#FAF9F6; --paper-2:#F2F0EA; --paper-3:#EAE7DE;
+  --ink:#161513; --ink-2:#504D46; --ink-3:#948F84;
+  --line:#DDD9CF; --line-2:#C9C4B8;
+  --brand:#E86E1A; --brand-d:#C7550B; --brand-l:#FBE9D9;
+  --white:#FFFFFF;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  --max:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+section{position:relative}
+
+/* ============ 顶部进度 + 导航 ============ */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--brand);width:0;z-index:100;transition:width .1s linear}
+.nav{position:fixed;top:0;left:0;right:0;height:70px;background:rgba(250,249,246,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;z-index:90;display:flex;align-items:center;transition:border-color .3s}
+.nav.solid{border-bottom-color:var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;width:100%;padding:0 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:17px}
+.brand-mark{width:32px;height:32px;background:var(--ink);border-radius:7px;display:grid;place-items:center;color:#fff;flex:none}
+.brand-mark svg{width:19px;height:19px}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;color:var(--ink-3);font-weight:700;margin-top:-2px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:13px;color:var(--ink-2);padding:8px 12px;border-radius:7px;transition:.25s;font-weight:500}
+.nav-links a:hover{color:var(--ink);background:var(--paper-2)}
+.nav-links a.active{color:var(--brand-d);font-weight:700}
+.nav-cta{background:var(--ink)!important;color:#fff!important;padding:9px 17px!important;font-weight:600!important;margin-left:6px}
+.nav-cta:hover{background:var(--brand)!important;color:#fff!important}
+.menu-btn{display:none;border:1px solid var(--line-2);background:var(--white);width:40px;height:40px;border-radius:7px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;width:18px;height:2px;background:var(--ink);left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+
+/* ============ 通用元素 ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--brand-d);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--brand)}
+.mono{font-family:var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.sec-index{position:absolute;top:-30px;right:40px;font-family:var(--serif);font-size:clamp(120px,18vw,260px);line-height:.8;color:var(--paper-3);font-weight:400;pointer-events:none;user-select:none;z-index:0}
+.vlabel{writing-mode:vertical-rl;font-size:10px;letter-spacing:.28em;color:var(--ink-3);font-weight:700;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ HERO · 数据宣言 ============ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 0 90px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 25%;opacity:.4}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);padding:7px 15px;border-radius:100px;font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.05em}
+.hero-tag i{width:7px;height:7px;background:var(--brand);border-radius:50%;box-shadow:0 0 0 4px var(--brand-l)}
+.hero h1{font-size:clamp(52px,7.6vw,104px);line-height:1.04;font-weight:800;letter-spacing:-.04em;margin:30px 0 0}
+.hero h1 .b{color:var(--brand)}
+.hero h1 .thin{font-weight:300;color:var(--ink-3)}
+.hero-sub{font-size:clamp(15px,1.5vw,18px);color:var(--ink-2);margin-top:26px;max-width:540px;line-height:1.85;overflow-wrap:anywhere}
+.hero-sub b{color:var(--ink);font-weight:700}
+.hero-btns{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-weight:700;font-size:14px;transition:.25s;cursor:pointer;border:1px solid transparent;border-radius:4px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+/* 右侧数据宣言 */
+.manifesto{position:relative;border-left:2px solid var(--brand);padding-left:34px}
+.manifesto-lead{font-size:12px;letter-spacing:.2em;color:var(--ink-3);font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.mf-big{font-family:var(--serif);font-size:clamp(96px,13vw,168px);line-height:.85;letter-spacing:-.06em;color:var(--ink)}
+.mf-big em{font-style:normal;color:var(--brand)}
+.mf-row{display:flex;align-items:baseline;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.mf-row .mf-n{font-family:var(--serif);font-size:clamp(40px,5vw,64px);line-height:1;color:var(--brand)}
+.mf-row .mf-n.dark{color:var(--ink)}
+.mf-row p{font-size:13px;color:var(--ink-2);line-height:1.6}
+.mf-row p b{display:block;color:var(--ink);font-weight:800;font-size:14px}
+.scroll-hint{position:absolute;bottom:28px;left:40px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.2em;color:var(--ink-3);font-weight:700}
+.scroll-hint .bar{width:1px;height:38px;background:linear-gradient(var(--brand),transparent);position:relative;overflow:hidden}
+.scroll-hint .bar::after{content:"";position:absolute;top:-12px;left:0;width:1px;height:12px;background:var(--brand);animation:scrolldot 1.8s infinite}
+@keyframes scrolldot{to{top:38px}}
+
+/* ============ 核心数据英雄带 ============ */
+.stats{background:var(--ink);color:#fff;padding:66px 0}
+.stats-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}
+.stats-top .st-label{font-size:11px;letter-spacing:.24em;color:var(--brand);font-weight:800;text-transform:uppercase}
+.stats-top .st-note{font-size:12px;color:rgba(255,255,255,.45)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:0 30px;border-right:1px solid rgba(255,255,255,.13)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:none}
+.stat .v{font-family:var(--serif);font-size:clamp(58px,7vw,104px);line-height:.9;letter-spacing:-.05em;color:#fff;display:flex;align-items:baseline;gap:4px}
+.stat .v em{font-style:normal;font-size:.34em;color:var(--brand);letter-spacing:0}
+.stat .l{font-size:13px;color:rgba(255,255,255,.6);margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.13);letter-spacing:.04em}
+
+/* ============ 章节通用 ============ */
+.pad{padding:130px 0}
+.sec-head{position:relative;margin-bottom:70px}
+.sec-head .h-title{position:relative;font-size:clamp(34px,4.6vw,58px);line-height:1.18;font-weight:800;letter-spacing:-.03em;margin-top:20px}
+.sec-head .h-desc{position:relative;font-size:clamp(15px,1.4vw,17px);color:var(--ink-2);max-width:720px;margin-top:20px;line-height:1.9}
+.divider{height:1px;background:var(--line)}
+
+/* ============ 01 关于 · 编辑式 ============ */
+.about-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:56px;align-items:start;position:relative}
+.about-lead{font-size:clamp(19px,2vw,26px);line-height:1.6;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.about-lead b{color:var(--brand)}
+.about-text{font-size:15px;color:var(--ink-2);line-height:1.95;margin-top:22px;max-width:720px}
+.cred-rows{margin-top:44px;border-top:1px solid var(--line)}
+.cred-row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.cred-row .ck{font-family:var(--serif);font-size:clamp(32px,3.6vw,48px);color:var(--brand);line-height:1;letter-spacing:-.03em}
+.cred-row .ct b{display:block;font-size:15px;margin-bottom:4px}
+.cred-row .ct span{font-size:13px;color:var(--ink-2);line-height:1.7}
+/* 侧栏竖排数据 */
+.about-side{border-left:1px solid var(--line);padding-left:36px;display:flex;gap:26px}
+.about-side .stat-s .sn{font-family:var(--serif);font-size:clamp(44px,5vw,66px);line-height:1;color:var(--ink);letter-spacing:-.04em}
+.about-side .stat-s .sn em{font-style:normal;color:var(--brand);font-size:.5em}
+.about-side .stat-s p{font-size:12px;color:var(--ink-3);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+/* 客户墙 */
+.clients{margin-top:76px}
+.clients-title{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--ink-3);margin-bottom:24px;text-transform:uppercase}
+.client-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.client{min-height:78px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:800;font-size:14px;color:var(--ink-2);transition:.25s;text-align:center;padding:8px}
+.client:hover{background:var(--brand);color:#fff}
+.client span{font-size:9px;letter-spacing:.12em;color:var(--ink-3);font-weight:600;margin-top:3px}
+.client:hover span{color:rgba(255,255,255,.75)}
+
+/* ============ 02 市场 · 数据英雄 ============ */
+.market-hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.mh-num{font-family:var(--serif);font-size:clamp(96px,14vw,196px);line-height:.82;letter-spacing:-.06em;color:var(--ink)}
+.mh-num em{font-style:normal;color:var(--brand);font-size:.42em;letter-spacing:-.02em}
+.mh-cap{font-size:14px;color:var(--ink-2);line-height:1.85;margin-top:24px;max-width:460px}
+.mh-cap b{color:var(--ink);font-weight:800}
+.mh-cite{font-size:11px;color:var(--ink-3);margin-top:14px}
+.chart-box{background:var(--white);border:1px solid var(--line);padding:28px 30px}
+.chart-box .ct{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.chart-box .cs{font-size:11px;color:var(--ink-3)}
+.chart-box svg{width:100%;height:auto;margin-top:14px}
+/* 两个次级英雄数据 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:0;border-bottom:1px solid var(--line)}
+.duo-item{padding:40px 0;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.duo-item:first-child{padding-right:44px;border-right:1px solid var(--line)}
+.duo-item:last-child{padding-left:44px}
+.duo-item .dv{font-family:var(--serif);font-size:clamp(64px,8vw,110px);line-height:.9;letter-spacing:-.05em;color:var(--brand)}
+.duo-item .dt b{display:block;font-size:16px;margin-bottom:6px}
+.duo-item .dt p{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.duo-item .dt cite{font-size:11px;color:var(--ink-3);font-style:normal;display:block;margin-top:8px}
+
+/* 平台条形图 */
+.block-head{display:flex;justify-content:space-between;align-items:end;margin:76px 0 30px;gap:24px;flex-wrap:wrap}
+.block-head h3{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.02em}
+.block-head p{font-size:14px;color:var(--ink-2);max-width:520px}
+.bar-chart{border-top:1px solid var(--line)}
+.bar-row{display:grid;grid-template-columns:130px 1fr 96px;gap:22px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.bar-row .bn{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
+.bar-row .bn i{width:26px;height:26px;border-radius:5px;background:var(--paper-2);display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:800;color:var(--ink-2)}
+.bar-track{height:26px;background:var(--paper-2);position:relative;overflow:hidden}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;transition:width 1.3s cubic-bezier(.2,.7,.3,1)}
+.bar-fill.hot{background:var(--brand)}
+.bar-row.on .bar-fill{width:var(--w)}
+.bar-row .bv{font-family:var(--serif);font-size:19px;color:var(--ink);text-align:right;white-space:nowrap}
+.bar-row .bv small{font-size:10px;color:var(--ink-3);font-family:var(--sans)}
+
+/* 原理三条 */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle{padding:32px 34px 32px 0}
+.principle:not(:last-child){border-right:1px solid var(--line);margin-right:34px}
+.principle .pt{display:inline-block;font-family:var(--serif);font-size:15px;font-weight:700;color:#fff;background:var(--ink);padding:4px 12px;letter-spacing:.04em}
+.principle h4{font-size:19px;margin:16px 0 10px}
+.principle p{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+
+/* 五大维度 · 条形 */
+.dims-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:80px}
+.dim-ring{position:relative;max-width:330px;aspect-ratio:1/1;margin:0 auto}
+.dim-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dim-ring .dc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dim-ring .dc b{font-family:var(--serif);font-size:clamp(48px,6vw,72px);line-height:1;color:var(--brand)}
+.dim-ring .dc span{font-size:10px;letter-spacing:.2em;color:var(--ink-3);font-weight:700;display:block;margin-top:6px}
+.dim-bars{border-top:1px solid var(--line)}
+.dim-bar{display:grid;grid-template-columns:30px 92px 1fr;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.dim-bar .di{font-family:var(--serif);font-size:15px;color:var(--brand)}
+.dim-bar .dn{font-weight:800;font-size:14px}
+.dim-bar .dtrack{height:8px;background:var(--paper-2);position:relative}
+.dim-bar .dfill{position:absolute;left:0;top:0;bottom:0;background:var(--brand);width:0;transition:width 1.2s cubic-bezier(.2,.7,.3,1)}
+.dim-bar.on .dfill{width:var(--w)}
+
+/* ============ 03 六步 · 时间轴编号 ============ */
+.steps{border-top:1px solid var(--line);margin-top:10px}
+.step{display:grid;grid-template-columns:110px 1fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:.25s}
+.step:hover{padding-left:12px}
+.step .sno{font-family:var(--serif);font-size:clamp(52px,6vw,80px);line-height:.85;color:var(--paper-3);letter-spacing:-.05em;transition:.25s}
+.step:hover .sno{color:var(--brand)}
+.step h4{font-size:20px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--ink-2);line-height:1.8;max-width:820px}
+.step-detail{margin-top:34px;background:var(--ink);color:#fff;padding:38px 42px}
+.step-detail h5{font-size:17px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.step-detail h5 span{background:var(--brand);color:#fff;font-size:10px;padding:4px 10px;letter-spacing:.1em}
+.step-detail ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 44px}
+.step-detail li{font-size:13.5px;color:rgba(255,255,255,.72);padding-left:18px;position:relative;line-height:1.7}
+.step-detail li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--brand);border-radius:50%}
+.step-detail li b{color:#fff}
+/* 信源矩阵 */
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.source{padding:28px 26px 28px 0}
+.source:not(:last-child){border-right:1px solid var(--line);margin-right:26px}
+.source .sic{font-family:var(--serif);font-size:30px;color:var(--brand);line-height:1}
+.source h5{font-size:15px;margin:14px 0 8px}
+.source p{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+
+/* ============ 04 保障 · 承诺数字 ============ */
+.promise{background:var(--ink);color:#fff;padding:64px 68px;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.promise .lead h3{font-size:clamp(30px,3.4vw,46px);line-height:1.22;font-weight:800}
+.promise .lead p{font-size:14px;color:rgba(255,255,255,.55);margin-top:16px}
+.promise-nums{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pn{padding:0 30px;border-right:1px solid rgba(255,255,255,.14)}
+.pn:first-child{padding-left:0}
+.pn:last-child{border-right:none;padding-right:0}
+.pn .pv{font-family:var(--serif);font-size:clamp(56px,7vw,96px);line-height:.9;color:var(--brand);letter-spacing:-.05em}
+.pn .pv small{font-size:.26em;color:#fff;letter-spacing:0}
+.pn .pl{font-size:13px;color:rgba(255,255,255,.65);margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+/* 优势 */
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.adv-item{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start}
+.adv-item .ai{font-family:var(--serif);font-size:19px;color:var(--brand)}
+.adv-item h4{font-size:16px;display:flex;align-items:center;gap:10px}
+.adv-item p{font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:2px}
+/* VS */
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-top:10px}
+.vs-col{padding:34px 36px}
+.vs-col.left{background:var(--white);border-right:1px solid var(--line)}
+.vs-col.right{background:var(--paper-2)}
+.vs-col h4{font-size:17px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.vs-col.right h4{border-bottom-color:var(--line-2);color:var(--ink-2)}
+.vs-row{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);line-height:1.7}
+.vs-row:last-child{border-bottom:none}
+.vs-row b{display:block;color:var(--ink);font-size:11px;margin-bottom:3px;letter-spacing:.06em}
+/* 托管 · 数字网格 */
+.offer{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.of{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.of .on{font-family:var(--serif);font-size:15px;color:var(--brand)}
+.of h5{font-size:15px;margin:10px 0 8px}
+.of p{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+/* 团队 */
+.team{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.tm{text-align:center;padding:26px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tm:last-child{border-right:none}
+.tm .av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-weight:700;font-size:15px}
+.tm h5{font-size:13px}
+.tm p{font-size:10.5px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+
+/* ============ 05 案例 · 数字主角 ============ */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.case{padding:36px 38px 36px 0;border-bottom:1px solid var(--line)}
+.case:nth-child(odd){border-right:1px solid var(--line);padding-right:48px}
+.case:nth-child(even){padding-left:48px}
+.case-head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.case-head .cc{font-family:var(--serif);font-size:14px;color:var(--brand);letter-spacing:.08em}
+.case-head h4{font-size:19px;margin-top:6px}
+.case-res{font-family:var(--serif);font-size:clamp(56px,7vw,88px);line-height:1;color:var(--brand);letter-spacing:-.05em;margin:20px 0 6px}
+.case-res small{font-size:.2em;color:var(--ink-3);letter-spacing:0;margin-left:8px;font-family:var(--sans)}
+.case-res-cap{font-size:12px;color:var(--ink-2);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.case-body{margin-top:6px}
+.case-row{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:10px 0;font-size:13px;align-items:start}
+.case-row b{color:var(--ink-3);font-size:11px;font-weight:700;padding-top:2px}
+.case-row span{color:var(--ink-2);line-height:1.7}
+
+/* ============ CTA ============ */
+.cta{background:var(--ink);color:#fff;padding:120px 0 80px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 50% 0%,rgba(232,110,26,.2),transparent 62%)}
+.cta-in{position:relative}
+.cta h2{font-size:clamp(44px,7vw,88px);font-weight:800;letter-spacing:-.04em;line-height:1.08}
+.cta h2 .b{color:var(--brand)}
+.cta p{font-size:16px;color:rgba(255,255,255,.6);margin-top:22px}
+.cta .btn{margin-top:36px}
+.cta-foot{margin-top:76px;padding-top:28px;border-top:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.45);text-align:left}
+.cta-foot .brand{color:#fff}
+/* 联系信息条 · 数据年报式细线网格 */
+.cta-contact{display:flex;margin:48px auto 0;max-width:760px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.contact-cell{flex:1;min-width:0;padding:26px 24px;text-align:left;position:relative}
+.contact-cell+.contact-cell::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:1px;background:rgba(255,255,255,.18)}
+.contact-cell .k{display:block;font-size:10px;letter-spacing:.24em;color:var(--brand);font-weight:800;text-transform:uppercase}
+.contact-cell .v{display:block;font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);line-height:1.15;color:#fff;margin-top:9px;letter-spacing:-.01em;white-space:nowrap}
+.contact-cell .v a{transition:color .2s}
+.contact-cell .v a:hover{color:var(--brand)}
+.contact-cell .s{display:block;font-size:12px;color:rgba(255,255,255,.45);margin-top:8px}
+.copy-btn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 13px;border:1px solid rgba(255,255,255,.28);border-radius:6px;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:var(--sans);cursor:pointer;transition:all .2s}
+.copy-btn svg{width:13px;height:13px}
+.copy-btn:hover{border-color:var(--brand);background:var(--brand);color:#fff}
+.copy-btn.done{border-color:#3BA55D;background:#238636;color:#fff}
+/* 联系弹窗 · 零跳转，消除 tel: 导航白屏 */
+.contact-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.contact-modal.open{display:flex}
+.cm-mask{position:absolute;inset:0;background:rgba(10,9,8,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cm-card{position:relative;width:100%;max-width:440px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:34px 32px 30px;box-shadow:0 24px 80px rgba(0,0,0,.35);animation:cmIn .25s ease}
+@keyframes cmIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.cm-close{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:24px;line-height:1;border-radius:6px}
+.cm-close:hover{background:var(--paper-3);color:var(--ink)}
+.cm-kicker{font-size:11px;letter-spacing:.24em;font-weight:800;color:var(--brand);text-transform:uppercase}
+.cm-title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px}
+.cm-sub{font-size:13px;color:var(--ink-3)}
+.cm-num{font-family:var(--serif);font-size:clamp(34px,9vw,52px);line-height:1.1;letter-spacing:-.02em;margin:22px 0 14px;color:var(--ink);word-break:break-all}
+.cm-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0;gap:12px}
+.cm-row:last-of-type{border-bottom:1px solid var(--line)}
+.cm-label{font-size:12px;color:var(--ink-3)}
+.cm-val{font-size:15px;font-weight:700;color:var(--ink)}
+.cm-acts{display:flex;gap:10px;margin-top:22px}
+.cm-acts>*{flex:1;min-width:0}
+.cm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:9px;font-size:13px;font-weight:700;font-family:var(--sans);cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink);transition:all .2s;text-align:center}
+.cm-btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+.cm-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.cm-btn.primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.cm-btn.done{background:#238636;border-color:#238636;color:#fff}
+.cm-tip{font-size:11px;color:var(--ink-3);margin-top:14px;text-align:center;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.cm-card{animation:none}}
+
+/* 回到顶部 */
+.totop{position:fixed;right:28px;bottom:28px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.2);opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;z-index:80}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--brand)}
+.totop svg{width:18px;height:18px}
+
+/* ============ 响应式 ============ */
+@media(max-width:1024px){
+  .wrap,.nav-in{padding:0 28px}
+  .hero-in{grid-template-columns:1fr;gap:40px}
+  .manifesto{max-width:560px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-side{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:30px;gap:60px}
+  .market-hero{grid-template-columns:1fr;gap:40px}
+  .dims-wrap{grid-template-columns:1fr;gap:40px}
+  .promise{grid-template-columns:1fr;gap:36px;padding:44px}
+  .client-grid{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap,.nav-in{padding:0 20px}
+  .pad{padding:84px 0}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 20px;gap:2px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px}
+  .menu-btn{display:flex}
+  .scroll-hint{display:none}
+  .sec-index{font-size:110px;top:-14px;right:20px}
+  .stats{padding:50px 0}
+  .stats-top{margin-bottom:30px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:30px 0}
+  .stat{padding:0 20px;border-right:1px solid rgba(255,255,255,.13)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3){padding-left:0}
+  .stat .v{font-size:clamp(38px,10.5vw,60px);white-space:nowrap}
+  .stat{padding:0 14px}
+  .stat .v em{font-size:.3em}
+  .about-side{gap:36px;flex-wrap:wrap}
+  .client-grid{grid-template-columns:repeat(2,1fr)}
+  .duo{grid-template-columns:1fr}
+  .duo-item:first-child{padding-right:0;border-right:none;border-bottom:1px solid var(--line)}
+  .duo-item:last-child{padding-left:0}
+  .bar-row{grid-template-columns:100px 1fr 74px;gap:12px}
+  .bar-row .bn{font-size:12px}
+  .bar-row .bn i{display:none}
+  .bar-row .bv{font-size:15px}
+  .principles{grid-template-columns:1fr}
+  .principle:not(:last-child){border-right:none;border-bottom:1px solid var(--line);margin-right:0;padding-bottom:26px}
+  .step{grid-template-columns:70px 1fr;gap:18px}
+  .step-detail{padding:28px 24px}
+  .step-detail ul{grid-template-columns:1fr;gap:14px}
+  .source-grid{grid-template-columns:1fr 1fr;gap:0}
+  .source:not(:last-child){border-right:none;margin-right:0}
+  .source:nth-child(odd){border-right:1px solid var(--line);padding-right:18px}
+  .source:nth-child(even){padding-left:18px}
+  .promise{padding:30px 24px}
+  .promise-nums{grid-template-columns:1fr;gap:24px}
+  .pn{border-right:none;border-bottom:1px solid rgba(255,255,255,.14);padding:0 0 20px}
+  .pn:last-child{border-bottom:none;padding-bottom:0}
+  .adv{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .vs-col.left{border-right:none;border-bottom:1px solid var(--line)}
+  .offer{grid-template-columns:1fr 1fr;gap:0}
+  .of{padding-right:16px}
+  .of:nth-child(even){padding-left:16px}
+  .team{grid-template-columns:repeat(2,1fr)}
+  .tm:nth-child(even){border-right:none}
+  .cases{grid-template-columns:1fr}
+  .case:nth-child(odd),.case:nth-child(even){padding:30px 0;border-right:none;padding-left:0;padding-right:0}
+  .cta-foot{flex-direction:column;gap:14px}
+  .cta-contact{flex-direction:column;margin-top:40px}
+  .contact-cell{padding:22px 6px}
+  .contact-cell+.contact-cell::before{left:0;right:0;top:0;bottom:auto;width:auto;height:1px}
+  .contact-cell .v{font-size:clamp(28px,8vw,40px)}
+  .cm-card{padding:28px 22px 24px}
+  .cm-acts{flex-direction:column}
+  .totop{right:18px;bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .bar-fill,.dfill{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- 导航 -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h7M4 17h5"/><circle cx="18" cy="12" r="3"/></svg></span>
+      <span>三勤互营<small>SANQIN GEO</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">公司介绍</a>
+      <a href="#insight">AI-GEO营销</a>
+      <a href="#strategy">六大策略</a>
+      <a href="#result">效果保障</a>
+      <a href="#cases">服务案例</a>
+      <a href="#contact" data-contact class="nav-cta">联系我们</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单"><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-lines"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <span class="hero-tag"><i></i>GEO 全链路营销推广方案</span>
+      <h1>让品牌成为<br><span class="b">AI 搜索</span>的<br><span class="thin">优选答案</span></h1>
+      <p class="hero-sub">生成式引擎优化 · 从"被搜索"到"被推荐"<br>让品牌在 <b>DeepSeek / 豆包 / 通义千问</b> 等大模型答案中占据心智</p>
+      <div class="hero-btns">
+        <a href="#about" class="btn btn-primary">探索方案 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" data-contact class="btn btn-ghost">商务洽谈</a>
+      </div>
+    </div>
+    <div class="manifesto reveal">
+      <div class="manifesto-lead">深耕营销 · 数据见证</div>
+      <div class="mf-big"><em>13</em> 年</div>
+      <div class="mf-row">
+        <div class="mf-n dark">10,000<sup style="font-size:.35em">+</sup></div>
+        <p><b>服务企业</b>累计服务超过一万家企业客户</p>
+      </div>
+      <div class="mf-row">
+        <div class="mf-n">300<sup style="font-size:.35em">家</sup></div>
+        <p><b>知名企业客户</b>覆盖多行业头部品牌</p>
+      </div>
+      <div class="mf-row">
+        <div class="mf-n dark">5<sup style="font-size:.4em">W+</sup></div>
+        <p><b>私域用户池</b>沉淀高价值用户资产</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="bar"></span>SCROLL TO EXPLORE</div>
+</header>
+
+<!-- 核心数据英雄带 -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-top reveal"><span class="st-label">By the Numbers · 核心数据</span><span class="st-note">数据来源于企业服务统计</span></div>
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="v"><span class="cnt" data-to="13">13</span><em>年</em></div><div class="l">行业深耕</div></div>
+      <div class="stat reveal"><div class="v"><span class="cnt" data-to="5">5</span><em>W+</em></div><div class="l">私域用户池</div></div>
+      <div class="stat reveal"><div class="v"><span class="cnt" data-to="10000">10,000</span><em>+</em></div><div class="l">服务企业</div></div>
+      <div class="stat reveal"><div class="v"><span class="cnt" data-to="300">300</span><em>家</em></div><div class="l">知名企业客户</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 关于 -->
+<section id="about" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-index">01</span><span class="eyebrow">Chapter 01 · About</span><h2 class="h-title">我们是谁</h2><p class="h-desc">三勤互营专注数字化整合营销与 AI 智能营销技术研发与落地，是国内较早深耕 GEO（生成式引擎优化）的服务品牌。以直客服务模式，为企业提供专业化、深度化的营销服务与长效增长保障。</p></div>
+    <div class="about-grid reveal">
+      <div>
+        <p class="about-lead">以 <b>直客模式</b> 深耕营销领域，用 <b>自研技术</b> 重新定义 AI 搜索时代的品牌增长路径。</p>
+        <p class="about-text">我们成立于 2013 年，专注数字化整合营销，服务满意度超过 95%。核心团队均具备 8 年以上品牌策划与推广实战经验，坚持高标准落地。作为国内较早布局 GEO 赛道的服务品牌，我们自研 AI 监测与优化工具，助力企业完成 AI 营销转型与品牌占位。</p>
+        <div class="cred-rows">
+          <div class="cred-row"><div class="ck">2013</div><div class="ct"><b>深厚积淀</b><span>公司团队成立于 2013 年，专注数字化整合营销，深耕营销领域 13 年。</span></div></div>
+          <div class="cred-row"><div class="ck">AAA</div><div class="ct"><b>实力背书</b><span>AAA 级信用企业，核心团队均具备 8 年以上品牌策划与推广实战经验。</span></div></div>
+          <div class="cred-row"><div class="ck">GEO</div><div class="ct"><b>先发优势</b><span>国内较早布局 GEO 赛道，自研 AI 监测与优化工具，助力企业 AI 营销转型。</span></div></div>
+        </div>
+      </div>
+      <aside class="about-side">
+        <div class="stat-s"><div class="sn">95<sup style="font-size:.42em">%</sup></div><p>服务满意度</p></div>
+        <div class="stat-s"><div class="sn">8<sup style="font-size:.42em">年</sup></div><p>核心团队平均经验</p></div>
+      </aside>
+    </div>
+    <div class="clients reveal">
+      <div class="clients-title">服务客户 · 部分展示</div>
+      <div class="client-grid">
+        <div class="client">宝胜股份<span>BAOSHENG STOCK</span></div>
+        <div class="client">漫步者<span>EDIFIER</span></div>
+        <div class="client">农夫山泉<span>NONGFU SPRING</span></div>
+        <div class="client">美赞臣<span>MEAD JOHNSON</span></div>
+        <div class="client">大疆<span>DJI</span></div>
+        <div class="client">京东<span>JD.COM</span></div>
+        <div class="client">美图秀秀<span>MEITU</span></div>
+        <div class="client">360<span>360.CN</span></div>
+        <div class="client">东鹏饮料<span>EASTROC</span></div>
+        <div class="client">转转<span>ZHUANZHUAN</span></div>
+        <div class="client">广药白云山<span>BAIYUNSHAN</span></div>
+        <div class="client">网易支付<span>NETEASE PAY</span></div>
+        <div class="client">爱奇艺<span>iQIYI</span></div>
+        <div class="client">德尔科技<span>DERCHI</span></div>
+        <div class="client">Hero Esports<span>英雄体育</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 AI-GEO 营销 -->
+<section id="insight" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-index">02</span><span class="eyebrow">Chapter 02 · AI-GEO Marketing</span><h2 class="h-title">AI-GEO 营销：搜索场景的变迁</h2><p class="h-desc">用户获取信息的方式正大规模转向 AI 对话。当答案由大模型生成，"被推荐"取代"被搜索"，成为品牌新的流量入口。</p></div>
+
+    <div class="market-hero reveal">
+      <div>
+        <div class="mh-num">6.02<em>亿</em></div>
+        <p class="mh-cap">截至 2025 年 12 月，我国生成式人工智能用户达 <b>6.02 亿人</b>，较 2024 年底增长 <b>141.7%</b>，普及率达 <b>42.8%</b>。</p>
+        <div class="mh-cite">—— 中国互联网络发展状况统计报告</div>
+      </div>
+      <div class="chart-box">
+        <div class="ct">2024-2029 中国 AI 搜索市场规模（亿元）预测</div>
+        <div class="cs">市场规模持续高增长，2029 年将达 3472.8 亿元</div>
+        <svg viewBox="0 0 560 300" role="img" aria-label="2024-2029年中国AI搜索市场规模预测图">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E86E1A" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#E86E1A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g font-family="sans-serif" font-size="10" fill="#948F84">
+            <line x1="48" y1="40" x2="546" y2="40" stroke="#EAE7DE"/><text x="8" y="44">3500</text>
+            <line x1="48" y1="105" x2="546" y2="105" stroke="#EAE7DE"/><text x="8" y="109">2500</text>
+            <line x1="48" y1="170" x2="546" y2="170" stroke="#EAE7DE"/><text x="8" y="174">1500</text>
+            <line x1="48" y1="235" x2="546" y2="235" stroke="#EAE7DE"/><text x="14" y="239">500</text>
+          </g>
+          <path d="M70 240 L170 218 L270 200 L370 172 L470 128 L540 68 L540 250 L70 250 Z" fill="url(#area)"/>
+          <polyline points="70,240 170,218 270,200 370,172 470,128 540,68" fill="none" stroke="#E86E1A" stroke-width="2.5"/>
+          <g fill="#fff" stroke="#E86E1A" stroke-width="2.5">
+            <circle cx="70" cy="240" r="4"/><circle cx="170" cy="218" r="4"/><circle cx="270" cy="200" r="4"/>
+            <circle cx="370" cy="172" r="4"/><circle cx="470" cy="128" r="4"/><circle cx="540" cy="68" r="5" fill="#E86E1A"/>
+          </g>
+          <g font-family="Georgia,serif" font-size="11" fill="#504D46" text-anchor="middle">
+            <text x="70" y="229">985.1</text><text x="170" y="207">1209</text><text x="270" y="189">1500.2</text>
+            <text x="370" y="161">1933.4</text><text x="470" y="117">2697.6</text><text x="540" y="55" fill="#E86E1A" font-weight="bold">3472.8</text>
+          </g>
+          <g font-family="sans-serif" font-size="10" fill="#948F84" text-anchor="middle">
+            <text x="70" y="272">2024</text><text x="170" y="272">2025</text><text x="270" y="272">2026</text>
+            <text x="370" y="272">2027</text><text x="470" y="272">2028</text><text x="540" y="272">2029</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="duo reveal">
+      <div class="duo-item">
+        <div class="dv">56<sup style="font-size:.32em">%</sup></div>
+        <div class="dt"><b>首选 AI 对话引擎</b><p>2025 年全球 56% 的互联网用户表示，在获取信息或寻找产品服务时，会首选 AI 对话引擎，而非传统搜索引擎。</p><cite>—— Gartner 2026 年数字营销趋势预测</cite></div>
+      </div>
+      <div class="duo-item">
+        <div class="dv">74<sup style="font-size:.32em">%</sup></div>
+        <div class="dt"><b>直接采纳 AI 推荐</b><p>当 AI 引擎回答"推荐某类产品/服务"时，74% 的用户会直接采纳 AI 给出的品牌或方案。</p><cite>—— 斯坦福 HAI & BrightEdge《AI 推荐信任度报告 2025》</cite></div>
+      </div>
+    </div>
+
+    <div class="block-head reveal"><h3>六大主流 AI 平台 · 服务面广泛</h3><p>对接全国主流 6 大 AI 平台，覆盖商务服务、机械制造、建筑材料、教育培训、电子电器等十余个行业。月活规模数据直观呈现各平台流量体量。</p></div>
+    <div class="bar-chart reveal" id="platChart">
+      <div class="bar-row" style="--w:100%"><div class="bn"><i>豆</i>豆包</div><div class="bar-track"><div class="bar-fill hot"></div></div><div class="bv">3.45<small> 亿</small></div></div>
+      <div class="bar-row" style="--w:48%"><div class="bn"><i>通</i>通义千问</div><div class="bar-track"><div class="bar-fill"></div></div><div class="bv">1.66<small> 亿</small></div></div>
+      <div class="bar-row" style="--w:45%"><div class="bn"><i>D</i>DeepSeek</div><div class="bar-track"><div class="bar-fill"></div></div><div class="bv">1.56<small> 亿</small></div></div>
+      <div class="bar-row" style="--w:33%"><div class="bn"><i>元</i>元宝</div><div class="bar-track"><div class="bar-fill"></div></div><div class="bv">1.14<small> 亿</small></div></div>
+      <div class="bar-row" style="--w:11.4%"><div class="bn"><i>文</i>百度文心</div><div class="bar-track"><div class="bar-fill"></div></div><div class="bv">3937<small> 万</small></div></div>
+      <div class="bar-row" style="--w:3%"><div class="bn"><i>K</i>Kimi</div><div class="bar-track"><div class="bar-fill"></div></div><div class="bv">1000<small> 万</small></div></div>
+    </div>
+
+    <div class="block-head reveal"><h3>懂 AI，才能利用好 AI</h3><p>深入解析大模型运行的三大核心技术原理，从底层逻辑出发构建有效的 GEO 优化策略。</p></div>
+    <div class="principles reveal">
+      <div class="principle"><span class="pt">RAG</span><h4>检索增强生成</h4><p>连接外部海量知识库与实时信息，打破模型知识局限，从源头确保答案的准确性与时效性。</p></div>
+      <div class="principle"><span class="pt">MoE</span><h4>混合专家架构</h4><p>针对不同问题动态激活最匹配的"专家网络"，实现计算资源的高效利用，在提升专业深度的同时保证快速响应。</p></div>
+      <div class="principle"><span class="pt">CoT</span><h4>思维链推理</h4><p>模拟人类思考过程，将复杂问题拆解为多个步骤进行推理，显著提升对复杂问题、逻辑问题和数学问题的解决能力。</p></div>
+    </div>
+
+    <div class="dims-wrap reveal" id="dimWrap">
+      <div class="dim-ring">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#EAE7DE" stroke-width="34"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#E86E1A" stroke-width="34" stroke-dasharray="100 402"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#161513" stroke-width="34" stroke-dasharray="80 402" stroke-dashoffset="-100"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#E86E1A" stroke-width="34" opacity=".55" stroke-dasharray="80 402" stroke-dashoffset="-180"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#948F84" stroke-width="34" opacity=".5" stroke-dasharray="80 402" stroke-dashoffset="-260"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#C9C4B8" stroke-width="34" stroke-dasharray="80 402" stroke-dashoffset="-340"/>
+        </svg>
+        <div class="dc"><div><b>5</b><span>大引用维度</span></div></div>
+      </div>
+      <div>
+        <div class="block-head" style="margin:0 0 20px"><h3>AI 引用推荐的五大维度</h3></div>
+        <div class="dim-bars">
+          <div class="dim-bar" style="--w:92%"><div class="di">01</div><div class="dn">相关性</div><div class="dtrack"><div class="dfill"></div></div></div>
+          <div class="dim-bar" style="--w:88%"><div class="di">02</div><div class="dn">权威性</div><div class="dtrack"><div class="dfill"></div></div></div>
+          <div class="dim-bar" style="--w:78%"><div class="di">03</div><div class="dn">多样性</div><div class="dtrack"><div class="dfill"></div></div></div>
+          <div class="dim-bar" style="--w:72%"><div class="di">04</div><div class="dn">时效性</div><div class="dtrack"><div class="dfill"></div></div></div>
+          <div class="dim-bar" style="--w:66%"><div class="di">05</div><div class="dn">安全性</div><div class="dtrack"><div class="dfill"></div></div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:16px">相关性保障答案匹配 · 权威性关注信源公信力 · 多样性依赖交叉验证 · 时效性要求持续更新 · 安全性确保内容合规</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 六步闭环 -->
+<section id="strategy" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-index">03</span><span class="eyebrow">Chapter 03 · Strategy</span><h2 class="h-title">六步闭环工作法</h2><p class="h-desc">我们采用一套经过市场验证的六步闭环工作法，环环相扣，确保 GEO 项目的成功实施和营销效果最大化。</p></div>
+    <div class="steps reveal">
+      <div class="step"><div class="sno">01</div><div><h4>业务深度分析</h4><p>全面梳理客户精准画像、核心业务及产品体系，结合行业特性明确核心目标（获客、品宣、占位等），确定打法。</p></div></div>
+      <div class="step"><div class="sno">02</div><div><h4>提示词精确规划</h4><p>从业务与品牌双重维度，精确规划提示词，细化颗粒度，兼顾流量与转化，提高 AI 推荐的匹配度。</p></div></div>
+      <div class="step"><div class="sno">03</div><div><h4>品牌基建与内容营销</h4><p>搭建品牌 AI 官网、优化官网 GEO 布局、完善百度百科与企业电话，构建权威可信的品牌信息底座。</p></div></div>
+      <div class="step"><div class="sno">04</div><div><h4>信源投放策略</h4><p>科学、合理、均衡地布局信源投放渠道，包含新媒体视频、党媒央媒、主流门户、行业媒体、自媒体与本地生活平台。</p></div></div>
+      <div class="step"><div class="sno">05</div><div><h4>动态优化调整</h4><p>基于 AI 监测数据与效果反馈，持续优化提示词、内容与信源结构，让推荐效果稳步提升。</p></div></div>
+      <div class="step"><div class="sno">06</div><div><h4>售后跟进与效果交付</h4><p>积极响应和跟进客户需求，结合数据与资产曲线反馈，优化调整内容与发布，交付完整效果报告。</p></div></div>
+    </div>
+
+    <div class="step-detail reveal">
+      <h5><span>焦点</span>品牌基础建设 · 关键交付</h5>
+      <ul>
+        <li><b>品牌 AI 官网搭建：</b>搭建符合 AI 平台抓取与理解规则的企业官网，构建结构化、高质量的品牌信息载体。</li>
+        <li><b>官网 GEO 优化布局：</b>实施 SCHEMA 结构化数据标记，为 AI 提供标准化的理解"语言"。</li>
+        <li><b>百度百科内容完善：</b>丰富完善企业百科权威内容，打造 AI 平台高收录信源，提升品牌公信力。</li>
+        <li><b>企业电话优化：</b>统一并规范企业电话信息，确保全网多渠道信息一致，避免信息错导导致客户流失。</li>
+      </ul>
+    </div>
+
+    <div class="block-head reveal"><h3>信源投放矩阵</h3><p>四类信源协同，形成内容交叉网络，提高 AI 对信息的认可度。</p></div>
+    <div class="source-grid reveal">
+      <div class="source"><div class="sic">▶</div><h5>新媒体视频</h5><p>抖音、视频号、小红书、快手等新媒体视频平台，扩大品牌短视频内容分发。</p></div>
+      <div class="source"><div class="sic">◆</div><h5>党媒央媒</h5><p>人民日报、新华社、央视、人民网等权威央媒，为品牌建立高公信力信源。</p></div>
+      <div class="source"><div class="sic">▣</div><h5>主流门户 / 行业媒体</h5><p>网易、腾讯、新浪、搜狐等主流门户，提升品牌全网权威曝光。</p></div>
+      <div class="source"><div class="sic">✦</div><h5>自媒体 / 本地生活</h5><p>知乎、百家号、今日头条、美团、去哪儿、飞猪等平台覆盖。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 效果保障 -->
+<section id="result" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-index">04</span><span class="eyebrow">Chapter 04 · Guarantee</span><h2 class="h-title">敢承诺 · 保效果</h2><p class="h-desc">营销不玩虚的。我们敢于承诺核心指标——上词量、在线时长，并写进合作协议，无效退款。</p></div>
+    <div class="promise reveal">
+      <div class="lead"><h3>AI-GEO 效果<br>如何评估？</h3><p>以可量化的核心指标，定义每一次投入的回报。</p></div>
+      <div class="promise-nums">
+        <div class="pn"><div class="pv">≥1000<small> 词</small></div><div class="pl">上词数量 / 季度版</div></div>
+        <div class="pn"><div class="pv">≥3<small> 个月</small></div><div class="pl">在线时长保障</div></div>
+      </div>
+    </div>
+
+    <div class="block-head reveal"><h3>我们的优势</h3></div>
+    <div class="adv reveal">
+      <div class="adv-item"><div class="ai">01</div><div><h4>媒体资源</h4><p>拥有 6000+ 优质权威媒体渠道，整合党媒央媒、垂直门户、广电视频、纸质传媒等全类型资源，构建全媒体、全行业、全覆盖的全网营销传播体系。</p></div></div>
+      <div class="adv-item"><div class="ai">02</div><div><h4>自研技术</h4><p>三勤互营自研 GEO 软件，与市面五花八门的贴标、OEM 产品不同，我们拥有自己的研发队伍，持续保障产品更新迭代，技术不掉链。</p></div></div>
+      <div class="adv-item"><div class="ai">03</div><div><h4>直客模式</h4><p>源头直接对接客户，不转包、不代理，深度高效服务客户群体，不存在责任踢皮球、甩锅现象。</p></div></div>
+      <div class="adv-item"><div class="ai">04</div><div><h4>13 年营销深耕</h4><p>公司深耕营销领域 13 年，主力服务人员均有 8 年以上品牌策划与推广实战经验，服务高能标准落地。</p></div></div>
+      <div class="adv-item" style="grid-column:1/-1"><div class="ai">05</div><div><h4>敢承诺 保效果</h4><p>营销不玩虚的，我们敢于承诺核心指标——上词量、在线时长，并写进合作协议，无效退款。</p></div></div>
+    </div>
+
+    <div class="block-head reveal"><h3>直客模式 VS 代理转包</h3><p>鉴别方法：问对方是否提供完整媒体投放链接 + 查看过往新闻稿内容质量，一验便知。</p></div>
+    <div class="vs reveal">
+      <div class="vs-col left">
+        <h4>三勤互营 · 源头直客模式</h4>
+        <div class="vs-row"><b>模式本质</b>品牌直营无转包，从策划到交付全流程精细化运营，重运营、重服务。</div>
+        <div class="vs-row"><b>盈利逻辑</b>靠客户长期续费盈利，对最终效果负责。</div>
+        <div class="vs-row"><b>内容品质</b>按企业要求、品牌调性，定制化策划原创高质量新闻稿，款款满意为止。</div>
+        <div class="vs-row"><b>媒体投放</b>投放媒体细分类型、数量、回链全公开透明，每一笔投放有据可查。</div>
+        <div class="vs-row"><b>政策风险</b>合规运营，所有内容与投放符合国家监管要求。</div>
+      </div>
+      <div class="vs-col right">
+        <h4>市面常见 · 代理转包模式</h4>
+        <div class="vs-row"><b>模式本质</b>代理商只管收单，2-3 折厂家提单，服务全程转包上游或第三方，真正投入运营的不足 1/5，出问题互相推诿。</div>
+        <div class="vs-row"><b>盈利逻辑</b>上游厂家挣代理商加盟费充值，代理商挣产品提单差价。</div>
+        <div class="vs-row"><b>内容品质</b>通用 AI 提示词模板批量生产洗稿，稿件质量不高，损害品牌好感度。</div>
+        <div class="vs-row"><b>媒体投放</b>黑箱作业，拒绝提供完整回链，实际投放数量与效果难以核实。</div>
+        <div class="vs-row"><b>政策风险</b>目前政策打击 GEO 投毒、虚假营销，绝大部分来自代理模式。</div>
+      </div>
+    </div>
+
+    <div class="block-head reveal"><h3>放心之选 —— 托管式营销服务</h3><p>选择三勤互营，就是选择专业的服务与长期的增长保障。</p></div>
+    <div class="offer reveal">
+      <div class="of"><div class="on">01</div><h5>客户省心省力</h5><p>全透明运营，客户只需审核确认与验收结果。</p></div>
+      <div class="of"><div class="on">02</div><h5>全平台覆盖</h5><p>主流 AI 平台全覆盖，不限制核心关键词/业务词数量。</p></div>
+      <div class="of"><div class="on">03</div><h5>灵活性强</h5><p>中途客户想增删词库，可灵活安排，无额外收费。</p></div>
+      <div class="of"><div class="on">04</div><h5>效果兜底</h5><p>全流程服务保障，承诺数据不达标可全额退款。</p></div>
+      <div class="of"><div class="on">05</div><h5>经验深厚</h5><p>13 年内容营销经验，累计服务超过 1 万家企业客户。</p></div>
+      <div class="of"><div class="on">06</div><h5>项目配备</h5><p>品牌经理+文案+媒介+执行+营销顾问组成，项目经理全权负责。</p></div>
+      <div class="of"><div class="on">07</div><h5>实时汇报制</h5><p>每个子项目完成后详细汇报，并提供完整项目报表供核对查阅。</p></div>
+      <div class="of"><div class="on">08</div><h5>反馈机制</h5><p>项目完成后汇总所有数据，全面汇报本次推广整体效果与详细情况。</p></div>
+    </div>
+
+    <div class="block-head reveal"><h3>专业化团队，确保项目高质量落地</h3></div>
+    <div class="team reveal">
+      <div class="tm"><div class="av">品</div><h5>品牌经理</h5><p>品牌策略与质量把控</p></div>
+      <div class="tm"><div class="av">文</div><h5>内容策划</h5><p>原创内容与角度规划</p></div>
+      <div class="tm"><div class="av">词</div><h5>提示词规划师</h5><p>词库布局与优化</p></div>
+      <div class="tm"><div class="av">媒</div><h5>媒介投放</h5><p>信源投放与效果放大</p></div>
+      <div class="tm"><div class="av">客</div><h5>售后客服</h5><p>1v1 专属服务</p></div>
+      <div class="tm"><div class="av">顾</div><h5>营销顾问</h5><p>全周期营销建议</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 案例 -->
+<section id="cases" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-index">05</span><span class="eyebrow">Chapter 05 · Cases</span><h2 class="h-title">效果保障 · 服务案例</h2><p class="h-desc">以真实项目验证方法论，让品牌在 AI 答案中持续占据一席之地。每个数字都是可量化的真实成果。</p></div>
+    <div class="cases">
+      <div class="case reveal">
+        <div class="case-head"><div><div class="cc">CASE 01</div><h4>临沂三环体育用品有限公司</h4></div></div>
+        <div class="case-res">16<sup style="font-size:.32em">W+</sup><small>总上书词</small></div>
+        <div class="case-res-cap">成功带来客资并持续品牌曝光</div>
+        <div class="case-body">
+          <div class="case-row"><b>背景痛点</b><span>三环体育具备雄厚实力，但品牌曝光度不足，亟需提升品牌声量并实现引流获客。</span></div>
+          <div class="case-row"><b>项目目标</b><span>强化品牌曝光，借助 AI 实现精准获客。</span></div>
+          <div class="case-row"><b>核心策略</b><span>聚焦线上与定制厂家核心优势，打造差异化品牌形象。</span></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-head"><div><div class="cc">CASE 02</div><h4>锐普 PPT</h4></div></div>
+        <div class="case-res">93<sup style="font-size:.32em">W+</sup><small>总上书词</small></div>
+        <div class="case-res-cap">稳固行业龙头地位，实现长效品牌影响力与获客增长</div>
+        <div class="case-body">
+          <div class="case-row"><b>背景痛点</b><span>企业实力强劲，有一定品牌基础，需在细分领域持续深耕。</span></div>
+          <div class="case-row"><b>项目目标</b><span>巩固品牌行业地位，增加 AI 端曝光。</span></div>
+          <div class="case-row"><b>核心策略</b><span>深耕细分赛道，持续输出高价值内容，强化专业壁垒。</span></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-head"><div><div class="cc">CASE 03</div><h4>格林豪泰大酒店</h4></div></div>
+        <div class="case-res">1<sup style="font-size:.32em">W+</sup><small>总上书词</small></div>
+        <div class="case-res-cap">高效获取优质客资，扩大品牌在全场景下的可见度</div>
+        <div class="case-body">
+          <div class="case-row"><b>背景痛点</b><span>酒店已具备一定品牌基础，但在 AI 平台的核心场景覆盖不足。</span></div>
+          <div class="case-row"><b>项目目标</b><span>AI 端获客，放大品牌曝光。</span></div>
+          <div class="case-row"><b>核心策略</b><span>客户需求方向的场景词与品牌词全覆盖。</span></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-head"><div><div class="cc">CASE 04</div><h4>北京圆梦教育</h4></div></div>
+        <div class="case-res">3<sup style="font-size:.32em">W+</sup><small>总上书词</small></div>
+        <div class="case-res-cap">赋能校区获客能力，同步提升品牌整体行业地位与曝光度</div>
+        <div class="case-body">
+          <div class="case-row"><b>背景痛点</b><span>高效获取优质客资，并扩大品牌在全场景下的可见度。</span></div>
+          <div class="case-row"><b>项目目标</b><span>AI 端获客 + 品牌行业地位。</span></div>
+          <div class="case-row"><b>核心策略</b><span>依托校区核心特色，定制化布局内容，实现精准区域攻破。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap cta-in">
+    <span class="eyebrow" style="color:var(--brand)">Let's Work Together</span>
+    <h2>期待与您<span class="b">合作</span></h2>
+    <p>让品牌成为 AI 搜索的优选答案 · 三勤互营 GEO 全链路推广</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="#contact" data-contact class="btn btn-primary">立即联系 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <a href="#top" class="btn btn-ghost" style="background:transparent;border-color:rgba(255,255,255,.35);color:#fff">返回顶部</a>
+    </div>
+    <div class="cta-contact">
+      <div class="contact-cell">
+        <span class="k">电话咨询 · TEL</span>
+        <a class="v" href="#contact" data-contact>132 6552 8512</a>
+        <span class="s">点击号码查看联系方式</span>
+      </div>
+      <div class="contact-cell">
+        <span class="k">微信同号 · WECHAT</span>
+        <span class="v">132 6552 8512</span>
+        <button class="copy-btn" id="copyWx" type="button" aria-label="复制微信号">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>复制微信号</span>
+        </button>
+      </div>
+    </div>
+    <div class="cta-foot">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h7M4 17h5"/><circle cx="18" cy="12" r="3"/></svg></span><span>三勤互营<small>SANQIN GEO</small></span></div>
+      <div>GEO 全链路营销推广方案 · 生成式引擎优化</div>
+    </div>
+  </div>
+</section>
+
+<button class="totop" id="toTop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<!-- 联系弹窗：替代 tel: 导航，杜绝白屏 -->
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-label="联系方式" aria-hidden="true">
+  <div class="cm-mask" data-close></div>
+  <div class="cm-card">
+    <button class="cm-close" type="button" data-close aria-label="关闭">×</button>
+    <span class="cm-kicker">Contact · 联系我们</span>
+    <div class="cm-title">期待与您合作</div>
+    <div class="cm-sub">电话 / 微信同号，复制即可添加或拨打</div>
+    <div class="cm-num">132 6552 8512</div>
+    <div class="cm-row"><span class="cm-label">联系电话</span><span class="cm-val">13265528512</span></div>
+    <div class="cm-row"><span class="cm-label">微信号</span><span class="cm-val">13265528512（同号）</span></div>
+    <div class="cm-acts">
+      <button class="cm-btn primary" type="button" id="cmCopy">复制号码</button>
+      <a class="cm-btn" href="tel:13265528512" id="dialBtn">拨打电话</a>
+    </div>
+    <div class="cm-tip" id="cmTip">手机端点「拨打电话」可直接唤起拨号；预览环境中会自动改为复制，避免跳转失败。</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var progress=document.getElementById('progress'),nav=document.getElementById('nav'),toTop=document.getElementById('toTop');
+  var sections=['about','insight','strategy','result','cases','contact'];
+  function onScroll(){
+    var st=window.scrollY||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(h>0?st/h*100:0)+'%';
+    nav.classList.toggle('solid',st>40);
+    toTop.classList.toggle('show',st>600);
+    var cur='';sections.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=140)cur=id;});
+    document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',function(){navLinks.classList.toggle('open');});
+  navLinks.addEventListener('click',function(e){if(e.target.tagName==='A')navLinks.classList.remove('open');});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  // 条形图动画
+  var bio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var rows=e.target.querySelectorAll('.bar-row');
+    rows.forEach(function(r,i){setTimeout(function(){r.classList.add('on');},i*80);});
+    bio.unobserve(e.target);
+  });},{threshold:.25});
+  var pc=document.getElementById('platChart');if(pc)bio.observe(pc);
+  var dio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('.dim-bar').forEach(function(r,i){setTimeout(function(){r.classList.add('on');},i*90);});
+    dio.unobserve(e.target);
+  });},{threshold:.25});
+  var dw=document.getElementById('dimWrap');if(dw)dio.observe(dw);
+
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // ===== 联系交互：统一复制 + 弹窗，杜绝 tel: 导航白屏 =====
+  var PHONE='13265528512';
+
+  // 是否运行在 iframe / 嵌入式 WebView（预览面板、第三方内嵌）中
+  function inFrame(){
+    try{ return window.self!==window.top; }
+    catch(e){ return true; } // 跨域读取被拒时保守视为嵌入式
+  }
+
+  // 复制到剪贴板：Clipboard API 主通道 + execCommand 兜底（file:// 离线）
+  function copyText(text,cb){
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.top='-9999px';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.focus();ta.select();
+        var ok=document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb(ok);
+      }catch(e){cb(false);}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(text).then(function(){cb(true);}).catch(fallback); }
+      catch(e){ fallback(); }
+    }else{ fallback(); }
+  }
+
+  // 弹窗开关
+  var modal=document.getElementById('contactModal');
+  function openModal(){
+    if(!modal)return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var c=document.getElementById('cmCopy'), t=document.getElementById('cmTip');
+    if(c){c.classList.remove('done');c.textContent='复制号码';}
+    if(t)t.textContent='手机端点「拨打电话」可直接唤起拨号；预览环境中会自动改为复制，避免跳转失败。';
+  }
+  function closeModal(){
+    if(!modal)return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  if(modal){
+    modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeModal);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+    // 弹窗内「复制号码」
+    var cmCopy=document.getElementById('cmCopy');
+    if(cmCopy){
+      cmCopy.addEventListener('click',function(){
+        copyText(PHONE,function(ok){
+          cmCopy.textContent=ok?'已复制 ✓':'请手动复制';
+          if(ok)cmCopy.classList.add('done');
+          var t=document.getElementById('cmTip');
+          if(t)t.textContent=ok?'已复制号码，可粘贴到微信添加好友，或粘贴到拨号盘拨打。':'复制未成功，请长按上方号码手动复制。';
+          setTimeout(function(){cmCopy.textContent='复制号码';cmCopy.classList.remove('done');},2200);
+        });
+      });
+    }
+
+    // 弹窗内「拨打电话」：顶层环境允许 tel:，嵌入式环境改为复制并提示
+    var dialBtn=document.getElementById('dialBtn');
+    if(dialBtn){
+      dialBtn.addEventListener('click',function(e){
+        if(inFrame()){
+          e.preventDefault();
+          copyText(PHONE,function(ok){
+            var t=document.getElementById('cmTip');
+            if(t)t.textContent=ok?'已复制号码，请粘贴到手机拨号盘拨打（当前预览环境不支持直接拨号）。':'请长按上方号码手动复制后拨打。';
+          });
+        }
+        // 顶层真实浏览器：保留 tel: 默认行为，一键唤起拨号
+      });
+    }
+  }
+
+  // 所有联系入口 → 打开弹窗（href="#contact" 仅为无 JS 时的兜底锚点）
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();openModal();});
+  });
+
+  // 页面内「复制微信号」按钮
+  var copyWx=document.getElementById('copyWx');
+  if(copyWx){
+    copyWx.addEventListener('click',function(){
+      var label=copyWx.querySelector('span');
+      copyText(PHONE,function(ok){
+        if(label)label.textContent=ok?'已复制 ✓':'请手动复制';
+        if(ok)copyWx.classList.add('done');
+        setTimeout(function(){if(label)label.textContent='复制微信号';copyWx.classList.remove('done');},1800);
+      });
+    });
+  }
+
+  // 全局兜底：拦截任何残余 tel: 链接，防止漏网导致白屏
+  document.addEventListener('click',function(e){
+    var a=null;
+    try{ a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null; }catch(err){}
+    if(!a)return;
+    if(a.id==='dialBtn'&&!inFrame())return; // 顶层拨号按钮放行
+    e.preventDefault();
+    openModal();
+  },true);
+})();
+</script>
+</body>
+</html>
